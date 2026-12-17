@@ -20,6 +20,7 @@ class DuitNowQRTransaction extends Model
         'response_payload',
         'qr_string',
         'qr_code',
+        'profile',
     ];
 
     protected $casts = [

@@ -49,6 +49,37 @@ php artisan vendor:publish --tag="laravel-duitnow-qr-controllers"
 $duitNowQR = new ZarulIzham\DuitNowQR();
 ```
 
+### Multiple profiles
+
+Use a profile when one app collects into more than one AmBank account. Calls without `profile()` keep using the top level config, so existing apps need no change.
+
+Add the profile to `config/duitnowqr.php`:
+
+```php
+'profiles' => [
+	'hawker' => [
+		'client_id' => env('DUITNOW_QR_HAWKER_CLIENT_ID'),
+		'client_secret' => env('DUITNOW_QR_HAWKER_CLIENT_SECRET'),
+		'channel_token' => env('DUITNOW_QR_HAWKER_CHANNEL_TOKEN'),
+		'prefix_id' => env('DUITNOW_QR_HAWKER_PREFIX_ID'),
+		'qr_id' => env('DUITNOW_QR_HAWKER_QR_ID'),
+		'api_key' => env('DUITNOW_QR_HAWKER_API_KEY'),
+		'api_secret' => env('DUITNOW_QR_HAWKER_API_SECRET'),
+	],
+],
+```
+
+All seven keys are required. A missing one throws `InvalidProfile`; it never falls back to the top level value. Other keys (`url`, `version`, `colour_type`, `token_expiry`, `store_qr_code`) are optional and fall back to the top level config.
+
+Publish and run the migrations again to add the `profile` column to `duitnow_qr_transactions`. Only apps that use a named profile need it.
+
+```php
+DuitNowQR::profile('hawker')->generateQR(...);
+
+// Requery with the profile that generated the QR. Null means the top level config.
+DuitNowQR::profile($transaction->profile)->getStatus($transaction->qr_string, $transaction->created_at);
+```
+
 ### Dashboard SPA (Transactions & Payments)
 
 This package now provides a gated dashboard with Vue.js components and Bootstrap 5.3.

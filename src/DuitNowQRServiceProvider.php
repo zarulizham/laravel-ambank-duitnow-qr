@@ -23,7 +23,7 @@ class DuitNowQRServiceProvider extends PackageServiceProvider
             ->hasConfigFile('duitnowqr')
             ->hasViews()
             ->hasRoute('web')
-            ->hasMigrations('create_duitnow_qr_transactions', 'create_duitnow_qr_payments', 'create_duitnow_qr_requeries');
+            ->hasMigrations('create_duitnow_qr_transactions', 'create_duitnow_qr_payments', 'create_duitnow_qr_requeries', 'add_profile_to_duitnow_qr_transactions');
     }
 
     public function packageBooted(): void

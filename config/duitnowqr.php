@@ -19,4 +19,8 @@ return [
         'middleware' => ['web'],
     ],
     'callback_url' => env('DUITNOW_QR_CALLBACK_URL'),
+
+    // Extra credential sets for DuitNowQR::profile('name'). Each one needs its own client_id,
+    // client_secret, channel_token, prefix_id, qr_id, api_key and api_secret.
+    'profiles' => [],
 ];
